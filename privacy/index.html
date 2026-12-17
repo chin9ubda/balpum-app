@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-lb10wmDURX+/UY7vERrhYAAc7R1bZ3dzdBA9tSnf5os='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="policy-version" content="3">
+<meta name="policy-version" content="4">
 <title>발품 개인정보처리방침</title>
 <style>
 :root {
@@ -88,8 +88,8 @@ strong { font-weight: 700; }
 <header class="top">
 <h1>발품 개인정보처리방침</h1>
 <dl class="meta">
-<div><dt>판</dt><dd id="policy-version">3</dd></div>
-<div><dt>시행일</dt><dd id="effective-date">2026-12-13</dd></div>
+<div><dt>판</dt><dd id="policy-version">4</dd></div>
+<div><dt>시행일</dt><dd id="effective-date">2026-12-17</dd></div>
 <div><dt>게시 주소</dt><dd id="policy-url">https://chin9ubda.github.io/balpum-app/privacy/</dd></div>
 </dl>
 <p id="intro">발품(스토어 제목 "발품 - AI 브라우저", 이하 "앱")은 AI 에이전트가 브라우저를 조작하는 웹브라우저다. 이 방침은 앱이 기기에 저장하는 것,
@@ -132,8 +132,9 @@ store 빌드에만 AI 데이터 전송 동의(3.0절), Google Play 인앱 업데
 <li><code>SCHEDULE_EXACT_ALARM</code> — 사용자가 "자동 실행"으로 정한 루틴을 정해진 시각에 실행한다. Android 12 이상은 사용자가 설정의 "알람 및 리마인더"에서 켜야 하고, 꺼져 있으면 그 시각에 알림만 보낸다.</li>
 <li><code>USE_FULL_SCREEN_INTENT</code> — personal 빌드에만 있다. 사용자가 "자동 실행"으로 정한 루틴의 시각에 앱이 꺼져 있으면, 화면이 꺼져 있거나 잠겨 있을 때 앱을 바로 띄우는 전체 화면 알림. 알림에는 루틴 이름만 싣는다. store 빌드에는 이 권한이 없어, 앱을 띄워야 할 때는 그 시각에 오는 알림을 눌러 시작한다.</li>
 <li><code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> — personal 빌드에만 있다. 백그라운드 재생 설정을 켰을 때 페이지 미디어 재생을 이어 간다.</li>
+<li><code>RECORD_AUDIO</code> — personal 빌드에만 있다. 사용자가 음성 대화를 켰을 때만, 기기의 음성 인식 서비스가 앱 안에서 바로 말을 듣도록 쓴다(3.9절). 첫 사용 때 시스템 창으로 묻는다. store 빌드에는 이 권한이 없다.</li>
 <li>라이브러리가 함께 넣는 권한 — <code>USE_BIOMETRIC</code>·<code>USE_FINGERPRINT</code>(자격증명 볼트의 생체 인증), <code>WAKE_LOCK</code>·<code>ACCESS_NETWORK_STATE</code>(작업 예약 라이브러리 WorkManager), 앱 전용 내부 수신 권한(<code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> — 다른 앱이 쓸 수 없다).</li>
-<li>앱은 카메라·마이크·연락처·통화 기록 권한과 <code>AD_ID</code> 권한을 요구하지 않는다.</li>
+<li>앱은 카메라·연락처·통화 기록 권한과 <code>AD_ID</code> 권한을 요구하지 않는다. 마이크 권한은 위 personal 빌드의 음성 대화에만 있다.</li>
 </ul>
 </section>
 <section>
@@ -142,7 +143,7 @@ store 빌드에만 AI 데이터 전송 동의(3.0절), Google Play 인앱 업데
 <h3>3.0 AI 데이터 전송 동의 (store 빌드)</h3>
 <ul>
 <li>store 빌드는 처음 AI 기능을 쓰기 전에 무엇을 어디로 보내는지 알리는 고지를 보여 주고, 사용자가 "동의하고 계속"을 누른 뒤에만 AI 공급자로 요청을 보낸다. 동의하지 않으면 AI 공급자로 요청을 보내지 않는다.</li>
-<li>동의가 필요한 기능은 AI 채팅·대기열·예약 루틴·작업 재개, 모델 목록과 OpenRouter 공개 모델 카탈로그 조회(3.1절), OpenRouter 로그인(3.10절), 이미지 검색(3.8절)이다.</li>
+<li>동의가 필요한 기능은 AI 채팅·대기열·예약 루틴·작업 재개, 모델 목록과 OpenRouter·OpenCode 공개 모델 카탈로그 조회(3.1절), OpenRouter 로그인(3.10절), 이미지 검색(3.8절)이다.</li>
 <li>설정의 "AI 데이터 전송"에서 언제든 철회할 수 있다. 철회하면 새 요청을 막고, 진행 중인 AI 작업과 OpenRouter 로그인 대기를 멈춘다. 철회 전에 이미 보낸 내용은 공급자 쪽에서 되돌릴 수 없다.</li>
 <li>고지는 AI 공급자로 보내는 내용(메시지·페이지 내용·도구 실행 결과·링크 주소·첨부 이미지·작업과 관련된 내 기억), 이미지 검색 때 승인한 이미지를 Google 렌즈로 올린다는 것, OpenRouter를 쓰면 OpenRouter와, OpenRouter가 요청을 넘기는 모델 제공사(모델을 만든 회사와 다를 수 있다)가 받는다는 것, 발품 개발자는 이 내용을 자동으로 받지 않는다는 것(개발자가 받는 것은 사용자가 메일 앱에서 직접 보낸 메일 — AI 답변 신고 메일(8절)과 문의 메일(7절) — 뿐이다)을 알린다.</li>
 <li>고지 문구가 바뀌면(무엇을 어디로 보내는지가 달라지면) 다시 동의를 받는다.</li>
@@ -150,12 +151,15 @@ store 빌드에만 AI 데이터 전송 동의(3.0절), Google Play 인앱 업데
 </ul>
 <h3>3.1 사용자가 설정한 AI 공급자 (사용자 선택)</h3>
 <ul>
-<li>클라우드 AI 공급자(OpenRouter, 사용자가 입력한 OpenAI 호환 엔드포인트, personal 빌드의 Claude 구독)를 사용하면, 채팅 메시지와 함께 <strong>페이지 콘텐츠가 해당 공급자 API로 외부 전송된다.</strong> 도구 결과(추출된 본문·검색 결과 등)도 모델 컨텍스트로 전달된다. 페이지에서 추출한 링크의 URL(쿼리·경로 포함)도 모델에 전달될 수 있다.</li>
+<li>클라우드 AI 공급자(OpenRouter, OpenCode, 사용자가 입력한 OpenAI 호환 엔드포인트, personal 빌드의 Claude 구독)를 사용하면, 채팅 메시지와 함께 <strong>페이지 콘텐츠가 해당 공급자 API로 외부 전송된다.</strong> 도구 결과(추출된 본문·검색 결과 등)도 모델 컨텍스트로 전달된다. 페이지에서 추출한 링크의 URL(쿼리·경로 포함)도 모델에 전달될 수 있다.</li>
 <li><strong>OpenRouter</strong>를 사용하면 위 내용이 OpenRouter(<code>openrouter.ai</code>)를 거쳐 <strong>사용자가 고른 모델의 제공사</strong>로 전달된다. 어느 제공사로 가는지는 사용자가 고른 모델에 따라 정해지고, OpenRouter와 각 제공사의 개인정보처리방침을 따른다. OpenRouter의 처리는 OpenRouter 개인정보처리방침(https://openrouter.ai/privacy)과 서비스 약관(https://openrouter.ai/terms)을 따른다. 모델 제공사별 기록·보존 정책과, 학습에 쓰는 제공사로 보내지 않도록 고르는 방법은 OpenRouter 안내(https://openrouter.ai/docs/guides/privacy/provider-logging)에 있다.</li>
 <li>OpenRouter로 보내는 모델 호출 요청에는 앱 이름을 알리는 고정 값(<code>X-Title: balpum</code>, <code>HTTP-Referer: https://github.com/balpum</code>)이 함께 간다. 이 값에는 사용자를 알아볼 수 있는 정보가 없다.</li>
 <li><strong>무료 모델은 제공사가 입력(페이지 콘텐츠 포함)을 기록하거나 모델 학습 등에 사용할 수 있다.</strong> 앱은 카탈로그의 가격 표시로 무료 모델을 구분할 뿐 제공사의 데이터 사용을 통제하지 않는다. 민감한 페이지에는 무료 모델을 쓰지 않는다.</li>
 <li><strong>OpenRouter 공개 모델 카탈로그</strong> — 저장된 OpenRouter 설정 화면을 열면 OpenRouter의 공개 모델 카탈로그(<code>https://openrouter.ai/api/v1/models</code>)를 키 없이 불러온다. 요청에 대화·키·사용자 데이터를 싣지 않지만, OpenRouter에는 일반 웹 요청처럼 IP 주소 등의 접속 기록이 남을 수 있다. store 빌드는 AI 데이터 전송 동의(3.0절) 전에는 카탈로그를 불러오지 않는다.</li>
 <li>OpenRouter 로그인으로 받은 API 키와 사용자가 직접 입력한 키는 기기의 암호화 저장소에만 저장되고 OpenRouter 요청에만 사용된다. store 빌드에는 Claude 구독 로그인이 없다.</li>
+<li><strong>OpenCode</strong>를 사용하면 위 내용이 OpenCode(<code>opencode.ai</code> — Anomaly Innovations, Inc.)를 거쳐 <strong>사용자가 고른 모델을 실행하는 제공사</strong>로 전달된다. OpenCode의 처리는 OpenCode 개인정보처리방침(https://opencode.ai/legal/privacy-policy)과 서비스 약관(https://opencode.ai/legal/terms-of-service)을 따르고, 모델별 보관·학습 정책은 OpenCode 안내(https://opencode.ai/docs/zen/)에 있다. 그 안내에 따르면 일부 무료 모델은 무료 기간 동안 요청을 보관하거나 모델 개선에 쓰고, NVIDIA 무료 엔드포인트 모델은 사용 기록을 남겨 제품 개선에 쓴다. 앱은 OpenCode 무료 모델로 새로 연결할 때 이 내용을 알리고 사용자가 확인해야 저장한다.</li>
+<li><strong>OpenCode 공개 모델 목록</strong> — OpenCode 설정 화면을 열면 OpenCode의 공개 모델 목록(<code>https://opencode.ai/inference/openai/v1/models</code>)을 키 없이 불러온다. 요청에 대화·키·사용자 데이터를 싣지 않지만, OpenCode에는 일반 웹 요청처럼 IP 주소 등의 접속 기록이 남을 수 있다. store 빌드는 AI 데이터 전송 동의(3.0절) 전에는 이 목록을 불러오지 않는다.</li>
+<li>사용자가 입력한 OpenCode API 키는 기기의 암호화 저장소에만 저장되고 OpenCode 요청에만 사용된다.</li>
 <li><strong>로컬 LLM(Ollama·LM Studio 등)을 사용하면 위 내용은 사용자가 정한 로컬 서버로만 가고, 인터넷의 AI 공급자로는 가지 않는다.</strong> 그 서버가 같은 네트워크의 다른 기기에 있으면 내용은 그 기기로 간다. 민감한 페이지는 로컬 LLM 사용을 권장한다.</li>
 <li>사용자가 직접 첨부한 이미지는 픽셀 내용이 설정한 공급자로 전송된다. 전송 전에 위치·기기·촬영자 같은 메타데이터를 제거하고 축소 재인코딩한다.</li>
 <li>내 기억(2절)이 켜져 있으면 작업마다 그 작업과 관련된 줄만 골라(기본 약 300토큰, 설정에서 50~2,000토큰) 모델 호출에 함께 보낸다. 작업이 끝났을 때 사용자가 쓴 말 가운데 규칙으로 정리되지 않은 본인 정보가 있으면, 그 말(최대 2,000자)을 같은 공급자에게 한 번 더 보내 기억할 줄로 요약하게 한다. 대화 가져오기에서 사용자가 "요약까지"를 고르면 가져온 사용자 말을 묶어(최대 20번) 같은 공급자에게 보낸다. store 빌드는 이 요청들도 AI 데이터 전송 동의(3.0절) 뒤에만 보낸다.</li>
@@ -207,8 +211,8 @@ Google 개인정보처리방침(https://policies.google.com/privacy?hl=ko)을 �
 <h3>3.9 음성 입력 · 답변 읽어 주기 (Android)</h3>
 <ul>
 <li>입력창의 음성 입력을 누르면, 앱은 기기에 설치된 음성 인식 앱(예: Google 앱)을 Android 표준 음성 인식 화면으로 연다. 소리를 듣고 글자로 바꾸는 일은 그 앱이 하고, 앱은 인식된 글자만 받는다.</li>
-<li>앱에는 마이크 권한이 없고, 앱이 소리를 녹음하거나 저장하지 않는다. 음성이 기기 밖(음성 인식 서비스 제공사)으로 가는지와 그 처리는 사용자가 쓰는 음성 인식 앱의 정책을 따른다.</li>
-<li>인식된 글자는 입력창에 채워 약 2초 보여 준 뒤 일반 메시지처럼 보낸다(그 사이 입력창을 건드리면 보내지 않는다). 보낸 글은 3.1절대로 AI 공급자에게 간다.</li>
+<li>store 빌드에는 마이크 권한이 없다. personal 빌드는 음성 대화(듣고 답하고 다시 듣기)를 켰을 때만 마이크 권한으로 기기의 음성 인식 서비스를 앱 안에서 바로 부르고, 끝내기를 누르거나 앱을 벗어나면 듣기를 멈춘다. 어느 빌드든 앱이 소리를 녹음하거나 저장하지 않고 인식된 글자만 받는다. 음성이 기기 밖(음성 인식 서비스 제공사)으로 가는지와 그 처리는 사용자가 쓰는 음성 인식 앱의 정책을 따른다.</li>
+<li>인식된 글자는 입력창에 채워 약 2초 보여 준 뒤 일반 메시지처럼 보낸다(그 사이 입력창을 건드리면 보내지 않는다). 음성 대화 중에는 기다리지 않고 바로 보낸다. 보낸 글은 3.1절대로 AI 공급자에게 간다.</li>
 <li>답변 읽어 주기는 기기의 음성 합성(TTS) 엔진을 쓴다. 답변 읽어 주기를 쓰면 읽을 답변 글이 기기의 TTS 엔진으로 간다. 엔진이 온라인 음성 합성을 쓰면 그 글이 엔진 제공사로 갈 수 있고, 그 처리는 기기에서 고른 TTS 엔진의 정책을 따른다.</li>
 <li>음성 인식 앱과 TTS 엔진이 무엇인지는 기기 설정에서 확인하고 바꿀 수 있다.</li>
 </ul>
@@ -240,7 +244,7 @@ Google 개인정보처리방침(https://policies.google.com/privacy?hl=ko)을 �
 <ul>
 <li>기기에 저장된 대화·내 기억·볼트·사용량 통계는 사용자가 앱 안에서 삭제할 수 있다. 앱을 삭제하면 앱 전용 저장소의 데이터가 함께 지워진다. 공용 다운로드 폴더에 저장한 파일은 앱을 삭제해도 남는다.</li>
 <li>앱은 클라우드 백업·기기 간 이전을 막고 개발자에게 데이터를 보내지 않으므로, 개발자가 보관하는 사용자 데이터는 사용자가 직접 보낸 신고·문의 메일(개발자 메일함)뿐이다. 신고 메일의 보존과 삭제는 8절, 문의 메일의 보존과 삭제는 7절을 따른다. 개발자는 신고 처리 현황을 받은 날·신고 사유·처리 분류·조치·처리를 마친 날·앱 버전·현재 설정 모델만으로 기록하고, 메일 주소·이름·답변 내용은 적지 않는다.</li>
-<li>사용자가 설정한 AI 공급자·OpenRouter·모델 제공사, Google(이미지 검색), 음성 인식 앱, 기기의 TTS 엔진(답변 읽어 주기 — 3.9절), Google Play(store 빌드의 업데이트·Play 배포본의 자동 보호 — 3.5절), 호스팅 서비스(GitHub Pages)가 받은 데이터의 보존과 삭제는 각 사업자의 정책을 따른다.</li>
+<li>사용자가 설정한 AI 공급자·OpenRouter·OpenCode·모델 제공사, Google(이미지 검색), 음성 인식 앱, 기기의 TTS 엔진(답변 읽어 주기 — 3.9절), Google Play(store 빌드의 업데이트·Play 배포본의 자동 보호 — 3.5절), 호스팅 서비스(GitHub Pages)가 받은 데이터의 보존과 삭제는 각 사업자의 정책을 따른다.</li>
 </ul>
 </section>
 <section>
@@ -278,12 +282,13 @@ Google 개인정보처리방침(https://policies.google.com/privacy?hl=ko)을 �
 <li>거부 방법·효과: 신고·문의 메일을 보내지 않으면 이전되지 않는다. 그 경우 신고·문의를 할 수 없다.</li>
 </ul>
 <p><strong>(2) 앱이 기기에서 국외 사업자로 직접 보내는 것</strong> — 3.1·3.8절(사용자가 고른 AI 공급자·기능)과 3.5·3.10절(앱이 쓰는 Google Play·GitHub Pages)의
-전송은 앱이 기기에서 해당 사업자로 직접 보내며, 개발자는 이 데이터를 받거나 그 사업자에게 넘기지 않는다. 받는 사업자는 OpenRouter, Inc.(미국)와 사용자가 고른 모델의 제공사, Google LLC(미국),
+전송은 앱이 기기에서 해당 사업자로 직접 보내며, 개발자는 이 데이터를 받거나 그 사업자에게 넘기지 않는다. 받는 사업자는 OpenRouter, Inc.(미국), OpenCode를 운영하는 Anomaly Innovations, Inc.(미국)와 사용자가 고른 모델의 제공사, Google LLC(미국),
 GitHub, Inc.(미국)이고, 각 사업자의 개인정보처리방침이 적용된다.</p>
 </section>
 <section>
 <h2>10. 개정 이력</h2>
 <ul>
+<li>판 4 · 시행일 2026-12-17 — 3.0·3.1·6·9절에 AI 공급자 OpenCode(전송 상대·공개 모델 목록·무료 모델의 보관·학습·키 저장·국외 사업자)를 더하고, 3.9절에 음성 대화를 더하고, 요구 권한에 personal 빌드의 마이크 권한(<code>RECORD_AUDIO</code>)을 더했다.</li>
 <li>판 3 · 시행일 2026-12-13 — 2절에 예약 루틴 실행 기록과 내 기억(자동 저장·암호화·대화 가져오기·보기·고치기·지우기·끄기)을, 3.1절에 내 기억의 관련 줄과 요약 요청을 사용자가 고른 AI 공급자로 보내는 것을, 3.0절 고지 내용에 내 기억을 더하고, 요구 권한에 정확한 알람(<code>SCHEDULE_EXACT_ALARM</code>)과 personal 빌드의 전체 화면 알림(<code>USE_FULL_SCREEN_INTENT</code>)을 더하고 알림 용도에 루틴 실행 결과를 더했다.</li>
 <li>판 2 · 시행일 2026-10-22 — 3.5절에 Google Play 배포본의 자동 보호(앱 무결성·설치 출처 확인)를 더하고, 6절의 각 사업자 정책을 따르는 곳에 기기의 TTS 엔진(답변 읽어 주기)과 Google Play(store 빌드의 업데이트·자동 보호)를 더하고, 이 개정 이력 절을 더했다.</li>
 <li>판 1 · 시행일 2026-10-21 — 첫 게시.</li>
